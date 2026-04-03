@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ecossistema de Virtualização e Observabilidade – Natam Cabral</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-..." crossorigin="anonymous" referrerpolicy="no-referrer"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <header class="header">
+    <div class="container" style="display:flex; align-items:center; justify-content:space-between; gap:1rem;">
+      <img src="assets/foto.jpg" alt="Natam Cabral" class="profile-img" style="width:56px;height:56px;border-radius:50%;border:2px solid #38bdf8;"/>
+      <h1 class="logo" style="margin:0; font-size:1.25rem;">Ecossistema de Virtualização e Observabilidade</h1>
+      <nav class="nav">
+        <ul style="display:flex; gap:1rem; align-items:center; margin:0;">
+          <li><a href="projetos.html" class="switch-btn"><i class="fas fa-arrow-left"></i> Voltar</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="robot-container" id="robot">
+    <div class="robot-head">
+      <div class="robot-antenna left-antenna"></div>
+      <div class="robot-antenna right-antenna"></div>
+      <div class="robot-led"></div>
+      <div class="robot-face">
+        <div class="robot-eye left-eye"><div class="robot-pupil left-pupil"></div></div>
+        <div class="robot-eye right-eye"><div class="robot-pupil right-pupil"></div></div>
+      </div>
+      <div class="robot-mouth"></div>
+    </div>
+  </div>
+
+  <main class="container" style="padding:2rem 0;">
+    <section class="section" style="margin-bottom:1.5rem;">
+      <p style="color:#cbd5e1;max-width:900px;">Estudo de caso unificado de virtualização e observabilidade com foco em Home Lab seguro. A arquitetura central é baseada em Proxmox VE como hypervisor, oferecendo alta densidade de VMs para serviços críticos. A observabilidade provém de Zabbix para coleta de métricas e Grafana para dashboards analíticos.</p>
+    </section>
+
+    <section class="section" style="margin-bottom:2rem;">
+      <h2 style="color:#ffffff;margin-bottom:1rem;"><i class="fas fa-server" style="color:#38bdf8;margin-right:.6rem;"></i>Visão Geral da Arquitetura</h2>
+      <p style="color:#cbd5e1;">Proxmox VE é o Hypervisor central, hospedando VMs de serviço. Zabbix Server e Grafana estão rodando em contêineres dedicados no cluster, enquanto agentes Zabbix e SNMP coletam métricas de CPU, RAM, disco e rede de cada nó.</p>
+      <p style="color:#cbd5e1;">A segurança de acesso remoto é fornecida por Cloudflare Tunnel, evitando exposição direta de portas no firewall, garantindo VPN-like gateway para dashboards e manutenção.</p>
+    </section>
+
+    <section class="section" style="margin-bottom:2rem;">
+      <h2 style="color:#ffffff;margin-bottom:1rem;"><i class="fas fa-chart-line" style="color:#38bdf8;margin-right:.6rem;"></i>Monitoramento Centralizado</h2>
+      <ul style="color:#94a3b8;padding-left:1rem;">
+        <li>Zabbix com agentes instalados em VMs e SNMP em dispositivos de rede.</li>
+        <li>Coleta de CPU, RAM, I/O, latência e tráfego por host e serviço.</li>
+        <li>Integração Grafana via datasource Zabbix para dashboards de performance.</li>
+        <li>Alertas configurados para thresholds críticos (CPU > 85%, latência > 50ms, perda de pacotes).</li>
+      </ul>
+    </section>
+
+    <section class="section" style="margin-bottom:2rem;">
+      <h2 style="color:#ffffff;margin-bottom:1rem;"><i class="fas fa-shield-alt" style="color:#38bdf8;margin-right:.6rem;"></i>Isolamento de Rede e Firewall (OPNsense)</h2>
+      <p style="color:#cbd5e1;">A segurança do ambiente é garantida através de segmentação lógica. O servidor Zabbix opera isolado em uma VLAN dedicada. As regras de firewall no OPNsense foram configuradas de forma unidirecional: as máquinas e VMs da LAN possuem permissão de rota para enxergar a VLAN de monitoramento, permitindo que os agentes Zabbix operem exclusivamente em modo ativo para enviar as métricas. A comunicação reversa é bloqueada, ou seja, o Zabbix recebe os dados, mas não consegue iniciar conexões ou "enxergar" o restante da rede, mitigando drasticamente os riscos de movimento lateral.</p>
+    </section>
+
+    <section class="section">
+      <h2 style="color:#ffffff;margin-bottom:1rem;"><i class="fas fa-camera-retro" style="color:#38bdf8;margin-right:.6rem;"></i>Galeria de Imagens</h2>
+      <div class="gallery-grid">
+        <div class="gallery-card">
+          <img src="assets/proxmox-topology.png" class="gallery-img" alt="Gestão de Hypervisor e VMs no Proxmox" />
+          <div class="gallery-caption">Gestão de Hypervisor e VMs no Proxmox</div>
+        </div>
+        <div class="gallery-card">
+          <img src="assets/grafana-dashboard.png" class="gallery-img" alt="Dashboard Analítico de Performance no Grafana" />
+          <div class="gallery-caption">Dashboard Analítico de Performance no Grafana</div>
+        </div>
+        <div class="gallery-card">
+          <img src="assets/zabbix-hosts-inventory.png" class="gallery-img" alt="Inventário de Hosts e Status no Zabbix" />
+          <div class="gallery-caption">Inventário de Hosts e Status no Zabbix</div>
+        </div>
+        <div class="gallery-card">
+          <img src="assets/zabbix-resource-graphs.png" class="gallery-img" alt="Monitoramento de Recursos (CPU, RAM, Swap)" />
+          <div class="gallery-caption">Monitoramento de Recursos (CPU, RAM, Swap)</div>
+        </div>
+        <div class="gallery-card">
+          <img src="assets/opnsense-nat-rules.png" class="gallery-img" alt="Configuração de NAT e Port Forward no OPNsense" />
+          <div class="gallery-caption">Configuração de NAT e Port Forward no OPNsense</div>
+        </div>
+        <div class="gallery-card">
+          <img src="assets/opnsense-vlan-firewall.png" class="gallery-img" alt="Regras de Firewall e Isolamento via VLAN2" />
+          <div class="gallery-caption">Regras de Firewall e Isolamento via VLAN2</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" style="margin-top:2rem;">
+    <div class="container" style="display:flex;align-items:center;gap:1rem;justify-content:center;">
+      <img src="assets/foto.jpg" alt="Natam Cabral" style="width:36px;height:36px;border-radius:50%;" />
+      <p style="color:#94a3b8;margin:0;">&copy; 2026 Natam Cabral — Estudo de Caso</p>
+    </div>
+  </footer>
+
+  <div id="lightbox" class="lightbox" aria-hidden="true">
+    <div class="lightbox-content" role="dialog" aria-modal="true" aria-label="Visualização de imagem ampliada">
+      <button class="close-btn" aria-label="Fechar">
+        <i class="fas fa-times"></i>
+      </button>
+      <img id="lightbox-img" src="" alt="" />
+      <div id="lightbox-caption" class="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightbox-img');
+      const lightboxCaption = document.getElementById('lightbox-caption');
+      const closeBtn = document.querySelector('.close-btn');
+
+      function openLightbox(src, alt, caption) {
+        lightboxImg.src = src;
+        lightboxImg.alt = alt;
+        lightboxCaption.textContent = caption;
+        lightbox.classList.add('active');
+        lightbox.setAttribute('aria-hidden', 'false');
+      }
+
+      function closeLightbox() {
+        lightbox.classList.remove('active');
+        lightbox.setAttribute('aria-hidden', 'true');
+      }
+
+      document.querySelectorAll('.gallery-card').forEach(card => {
+        card.style.cursor = 'pointer';
+        card.addEventListener('click', () => {
+          const img = card.querySelector('.gallery-img');
+          const captionEl = card.querySelector('.gallery-caption');
+          if (!img) return;
+          openLightbox(img.src, img.alt || captionEl.textContent, captionEl.textContent || img.alt);
+        });
+      });
+
+      closeBtn.addEventListener('click', closeLightbox);
+      lightbox.addEventListener('click', function(e) {
+        if (e.target === lightbox) closeLightbox();
+      });
+
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && lightbox.classList.contains('active')) {
+          closeLightbox();
+        }
+      });
+    });
+  </script>
+</body>
+</html>

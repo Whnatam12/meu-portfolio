@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Migração e Implementação de Rede Estruturada - Natam Cabral</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container" style="display:flex; align-items:center; justify-content:space-between; gap:1rem;">
+      <div style="display:flex; align-items:center; gap:1rem;">
+        <img src="assets/foto.jpg" alt="Natam Cabral" class="profile-img" style="width:56px;height:56px;border-radius:50%;border:2px solid #38bdf8;"/>
+        <div>
+          <h1 class="logo" style="margin:0; font-size:1.25rem;">Migração e Implementação de Rede Estruturada</h1>
+          <div style="display:flex;align-items:center;gap:.5rem;margin-top:.35rem;">
+            <span style="background:rgba(16,185,129,0.12);color:#10b981;padding:.25rem .5rem;border-radius:6px;font-weight:700;font-size:.85rem;display:inline-flex;align-items:center;gap:.5rem;">
+              <span class="status-online" style="width:8px;height:8px;display:inline-block;border-radius:50%;"></span>
+              Status: Concluído
+            </span>
+            <span style="color:#94a3b8;font-size:.9rem;">Setor Agropecuário</span>
+          </div>
+        </div>
+      </div>
+      <nav class="nav">
+        <ul style="display:flex;gap:1rem;align-items:center;margin:0;">
+          <li><a href="projetos.html" class="switch-btn"><i class="fas fa-arrow-left"></i> Voltar</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Robot Assistant -->
+  <div class="robot-container" id="robot">
+    <div class="robot-head">
+      <div class="robot-antenna left-antenna"></div>
+      <div class="robot-antenna right-antenna"></div>
+      <div class="robot-led"></div>
+      <div class="robot-face">
+        <div class="robot-eye left-eye">
+          <div class="robot-pupil left-pupil"></div>
+        </div>
+        <div class="robot-eye right-eye">
+          <div class="robot-pupil right-pupil"></div>
+        </div>
+      </div>
+      <div class="robot-mouth"></div>
+    </div>
+  </div>
+
+  <main class="container" style="padding:2rem 0;">
+    <section style="margin-bottom:1.5rem;">
+      <p style="color:#cbd5e1;max-width:900px;">Estudo de caso detalhado da migração de infraestrutura de rede em uma empresa do setor agropecuário. Escopo: levantamento, montagem de racks, cabeamento estruturado, migração de ativos críticos e validação pós-migração. Objetivo: executar com segurança e <strong>zero downtime</strong> em ambiente em obra.</p>
+    </section>
+
+    <!-- Timeline / Fases -->
+    <section class="section" style="margin-bottom:2rem;">
+      <h2 style="color:#ffffff;margin-bottom:1rem;"><i class="fas fa-stream" style="color:#38bdf8;margin-right:.6rem;"></i>Linha do Tempo Técnica</h2>
+      <div style="display:flex;flex-direction:column;gap:1rem;">
+        <div class="project-card" style="display:flex;gap:1rem;align-items:flex-start;">
+          <div style="padding:1rem 1rem;display:flex;align-items:flex-start;gap:1rem;">
+            <div style="width:44px;height:44px;border-radius:8px;background:rgba(56,189,248,0.08);display:flex;align-items:center;justify-content:center;border:1px solid rgba(56,189,248,0.12);">
+              <i class="fas fa-clock" style="color:#38bdf8;font-size:1.1rem;"></i>
+            </div>
+          </div>
+          <div style="flex:1;padding:1rem;">
+            <h3 style="margin:0;color:#ffffff;font-size:1rem;font-weight:600;">Fase 1 — Prazo Crítico</h3>
+            <p style="margin:.5rem 0;color:#cbd5e1;">Instalação de <strong>40 pontos de rede em 48 horas</strong> em ambiente de obra. Coordenei atividades com equipes de gesso, pintura e elétrica para mitigar riscos de danos ao cabeamento. Procedimentos: identificação de trajetos, proteção de caixas, teste inicial de continuidade e organização para fase de montagem.</p>
+            <ul style="color:#94a3b8;margin:0;padding-left:1rem;">
+              <li>Planejamento de rotas e pontos</li>
+              <li>Proteção temporária durante obras</li>
+              <li>Entrega de pontos e identificação</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="project-card" style="display:flex;gap:1rem;align-items:flex-start;">
+          <div style="padding:1rem 1rem;display:flex;align-items:flex-start;gap:1rem;">
+            <div style="width:44px;height:44px;border-radius:8px;background:rgba(56,189,248,0.08);display:flex;align-items:center;justify-content:center;border:1px solid rgba(56,189,248,0.12);">
+              <i class="fas fa-network-wired" style="color:#38bdf8;font-size:1.1rem;"></i>
+            </div>
+          </div>
+          <div style="flex:1;padding:1rem;">
+            <h3 style="margin:0;color:#ffffff;font-size:1rem;font-weight:600;">Fase 2 — Ativos e Organização</h3>
+            <p style="margin:.5rem 0;color:#cbd5e1;">Substituição do rack principal e migração cuidadosa de <strong>Firewall</strong> e <strong>Switches</strong>. Implementação do penteado de cabos para otimizar o fluxo de ar e facilitar manutenção. Revisão de PDUs, etiquetagem e documentação de portas no patch panel.</p>
+            <ul style="color:#94a3b8;margin:0;padding-left:1rem;">
+              <li>Racking e ancoragem</li>
+              <li>Penteado e fixação de cabos</li>
+              <li>Migração controlada de ativos</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="project-card" style="display:flex;gap:1rem;align-items:flex-start;">
+          <div style="padding:1rem 1rem;display:flex;align-items:flex-start;gap:1rem;">
+            <div style="width:44px;height:44px;border-radius:8px;background:rgba(56,189,248,0.08);display:flex;align-items:center;justify-content:center;border:1px solid rgba(56,189,248,0.12);">
+              <i class="fas fa-tools" style="color:#38bdf8;font-size:1.1rem;"></i>
+            </div>
+          </div>
+          <div style="flex:1;padding:1rem;">
+            <h3 style="margin:0;color:#ffffff;font-size:1rem;font-weight:600;">Fase 3 — Troubleshooting e Validação</h3>
+            <p style="margin:.5rem 0;color:#cbd5e1;">Pós-migração executei testes com <strong>Cable Tester</strong> e análise de continuidade em patch panels. Identifiquei crimpagens com falha e reforcei conexões, garantindo integridade física e desempenho de camada 1 antes da entrega.</p>
+            <ul style="color:#94a3b8;margin:0;padding-left:1rem;">
+              <li>Teste de continuidade e isolamento</li>
+              <li>Correção de crimps e reposicionamento</li>
+              <li>Relatório final e handover técnico</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Galeria Técnica Clean Tech -->
+    <section class="section">
+      <h2 style="color:#ffffff;margin-bottom:1rem;"><i class="fas fa-camera-retro" style="color:#38bdf8;margin-right:.6rem;"></i>Galeria Técnica</h2>
+      <div class="gallery-grid">
+        <div class="gallery-card">
+          <img src="assets/foto1.jpg" class="gallery-img" alt="Logística inicial e aquisição de insumos" />
+          <div class="gallery-caption">Logística e checklist de materiais</div>
+        </div>
+        <div class="gallery-card">
+          <img src="assets/foto2.jpg" class="gallery-img" alt="Montagem de rack e organização de patch panels" />
+          <div class="gallery-caption">Montagem de rack e patch panels</div>
+        </div>
+        <div class="gallery-card">
+          <img src="assets/foto3.jpg" class="gallery-img" alt="Cabeamento e etiquetagem dos pontos" />
+          <div class="gallery-caption">Cabeamento estruturado e etiquetagem</div>
+        </div>
+        <div class="gallery-card">
+          <img src="assets/foto4.jpg" class="gallery-img" alt="Transferência de firewall e switches" />
+          <div class="gallery-caption">Migração de Firewall e Switches</div>
+        </div>
+        <div class="gallery-card">
+          <img src="assets/foto5.jpg" class="gallery-img" alt="Teste com cable tester e validação de continuidade" />
+          <div class="gallery-caption">Testes com cable tester</div>
+        </div>
+        <div class="gallery-card">
+          <img src="assets/foto6.jpg" class="gallery-img" alt="Organização final e identificação dos pontos" />
+          <div class="gallery-caption">Organização final e identificação</div>
+        </div>
+        <div class="gallery-card">
+          <img src="assets/foto7.jpg" class="gallery-img" alt="Entrega e handover com equipe técnica" />
+          <div class="gallery-caption">Entrega e handover técnico</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lightbox (fallback included) -->
+    <div id="lightbox" class="lightbox" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.85); align-items:center; justify-content:center; z-index:9999;">
+      <div style="position:relative; max-width:90%; max-height:90%;">
+        <button class="close" style="position:absolute; top:-28px; right:-28px; background:#38bdf8; border:none; color:#020617; width:40px; height:40px; border-radius:50%; cursor:pointer; font-size:1.25rem;">&times;</button>
+        <img id="lightbox-img" src="" alt="" style="max-width:100%; max-height:80vh; display:block; margin:0 auto; border-radius:8px;" />
+        <div id="lightbox-caption" style="color:#cbd5e1; text-align:center; margin-top:8px;"></div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="footer" style="margin-top:2rem;">
+    <div class="container" style="display:flex;align-items:center;gap:1rem;justify-content:center;">
+      <img src="assets/foto.jpg" alt="Natam Cabral" style="width:36px;height:36px;border-radius:50%;" />
+      <p style="color:#94a3b8;margin:0;">&copy; 2026 Natam Cabral — Estudo de Caso</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    // Simple lightbox hookup (safe guards)
+    document.addEventListener('click', function(e){
+      const target = e.target;
+      if(target && target.classList && target.classList.contains('gallery-img')){
+        const src = target.getAttribute('src');
+        const alt = target.getAttribute('alt') || '';
+        const lb = document.getElementById('lightbox');
+        const img = document.getElementById('lightbox-img');
+        const cap = document.getElementById('lightbox-caption');
+        if(img && lb){ img.src = src; img.alt = alt; cap.textContent = alt; lb.style.display = 'flex'; }
+      }
+      // close when clicking backdrop or close button
+      if(target && (target.classList.contains('close') || target.id === 'lightbox')){
+        const lb = document.getElementById('lightbox'); if(lb) lb.style.display = 'none';
+      }
+    });
+  </script>
+</body>
+</html>
